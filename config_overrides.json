@@ -1,0 +1,10 @@
+{
+  "filters": {
+    "min_atr_percent": 0.6
+  },
+  "risks": {
+    "grid_grinder": {
+      "leverage": 20
+    }
+  }
+}

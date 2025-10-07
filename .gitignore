@@ -1,0 +1,31 @@
+# Secrets and personal info
+.encrypted_secrets
+.encryption_key
+.env
+
+# Runtime data
+positions.json
+trading_summary.json
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+trading_activity.txt
+
+# Backups
+*.backup
+
+# Test files
+test_*.py
+
+# IDE files
+.vscode/
+.idea/

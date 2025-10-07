@@ -1,0 +1,74 @@
+
+DYNAMIC WIN PROBABILITY THRESHOLD - QUICK REFERENCE
+====================================================
+
+1. WIN PROBABILITY CALCULATION
+   ------------------------------
+   Base: 0.50
+   
+   RSI Extremes:
+   ? RSI > 70 + Uptrend = 0.70
+   ? RSI < 30 + Downtrend = 0.70
+   
+   RSI Neutral (40-60):
+   ? Uptrend = 0.55
+   ? Downtrend = 0.48
+   
+   Boosts:
+   ? +0.05 for volume spike (>1.5x)
+   ? +0.03 for momentum (>1% recent move)
+   ? Capped at 0.85
+
+2. THRESHOLDS BY MODE & VOLATILITY
+   ---------------------------------
+   Scalping Blitz:        0.50 (always)
+   High Vol (ATR > 1.2%): 0.55
+   Med-High (ATR > 1.0%): 0.55
+   Neutral Regime:        0.58
+   Default:               0.60
+
+3. EXAMPLE SCENARIOS
+   ------------------
+   SOL @ $208, ATR=1.26%, RSI=52
+   ? Win Prob: 0.55 (neutral RSI + uptrend)
+   ? Threshold: 0.55 (high vol)
+   ? Result: ACCEPTED ?
+   
+   BTC @ $95k, ATR=0.8%, RSI=45
+   ? Win Prob: 0.48 (neutral RSI + downtrend)
+   ? Threshold: 0.58 (neutral regime)
+   ? Result: REJECTED ?
+   
+   ETH @ $3.2k, ATR=1.5%, RSI=72, Vol=2x
+   ? Win Prob: 0.75 (RSI extreme 0.70 + vol boost 0.05)
+   ? Threshold: 0.55 (high vol)
+   ? Result: ACCEPTED ?
+
+4. LOG MESSAGES TO MONITOR
+   -------------------------
+   Accepted: "Win prob PASSED: 0.70/0.55 (ATR=1.26%, RSI=65)"
+   Rejected: "Win prob: 0.48/0.58 (ATR=0.8%, RSI=45)"
+   
+5. TESTING CHECKLIST
+   ------------------
+   [ ] Check SOL/USDT entry rate increased
+   [ ] Verify 0.50 threshold for scalping_blitz
+   [ ] Confirm ATR > 1.2% gets 0.55 threshold
+   [ ] Monitor conviction scores (70+ = high confidence)
+   [ ] Track win rate on accepted signals
+   
+6. ROLLBACK PROCEDURE
+   -------------------
+   If needed, restore backup:
+   cd "C:\Users\FLEX 5\Documents\Kucoinbot"
+   Copy-Item strategy.py.backup strategy.py -Force
+   
+7. INTEGRATION POINTS
+   -------------------
+   ? strategy.py: filter_min_profit() function (line ~20-110)
+   ? main.py: TradingCycle.execute() (regime parameter)
+   ? main.py: _validate_and_execute_buy() (filter call)
+
+====================================================
+Last Updated: 2025-09-30 21:09:54.649162
+====================================================
